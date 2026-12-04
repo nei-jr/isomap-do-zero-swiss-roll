@@ -18,7 +18,7 @@ Para estimar a geodésica sem conhecer a superfície:
 
 1. **Grafo de k vizinhos.** Localmente a superfície parece plana, então entre vizinhos próximos a distância euclidiana é uma boa aproximação. Ligo cada ponto aos seus k vizinhos e simetrizo o grafo.
 2. **Caminhos mínimos.** A distância entre pontos distantes vira o caminho mais curto pelo grafo, uma soma de passos curtos que acompanha a superfície. Implementei o Floyd–Warshall vetorizado (um único laço, com broadcasting) e conferi com o Dijkstra do SciPy: a diferença é de $10^{-13}$.
-3. **MDS clássico** nessa matriz de distâncias: $B = -\tfrac12 H D^{(2)} H$ e $Y = V_2\Lambda_2^{1/2}$. É a mesma função do [notebook do MDS](../README.md); só muda a distância que entra.
+3. **MDS clássico** nessa matriz de distâncias: $B = -\tfrac12 H D^{(2)} H$ e $Y = V_2\Lambda_2^{1/2}$. É a mesma função do [projeto do MDS](https://github.com/nei-jr/mds-do-zero-cidades); só muda a distância que entra.
 
 ## Resultados
 
@@ -94,7 +94,7 @@ Essa é a principal fraqueza do método: ele é sensível a ruído e à escolha 
 
 ```bash
 pip install torch numpy scipy scikit-learn matplotlib jupyter
-jupyter notebook isomap_swiss_roll_linkedin.ipynb
+jupyter notebook isomap.ipynb
 ```
 
 Testado com Python 3.13. Tudo roda em CPU; o Floyd–Warshall com 1000 pontos leva menos de um segundo.
